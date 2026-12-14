@@ -121,12 +121,42 @@
     .flow-step:last-child .flow-arrow{display:none;}
   }
 
-  /* ---------- Gantt ---------- */
-  .gantt-track{position:relative;height:2.1rem;border-radius:.55rem;background:repeating-linear-gradient(90deg,#f1f5f9 0 calc(100%/12 - 1px),#e2e8f0 calc(100%/12 - 1px) calc(100%/12));}
-  .gantt-bar{height:100%;border-radius:.55rem;display:flex;align-items:center;padding:0 .65rem;font-size:.68rem;font-weight:800;
+  /* ---------- Gantt (responsif : tient dans la page, pas de scroll horizontal) ---------- */
+  .gantt-chart{display:flex;flex-direction:column;gap:.6rem;}
+  .gantt-head{display:none;}
+  .gantt-axis{display:grid;grid-template-columns:repeat(12,1fr);}
+  .gantt-track{display:grid;grid-template-columns:repeat(12,1fr);min-width:0;height:2.1rem;border-radius:.55rem;
+    background:repeating-linear-gradient(90deg,#f1f5f9 0 calc(100%/12 - 1px),#e2e8f0 calc(100%/12 - 1px) calc(100%/12));}
+  .gantt-bar{height:100%;border-radius:.55rem;display:flex;align-items:center;padding:0 .6rem;font-size:.68rem;font-weight:800;
     color:#fff;white-space:nowrap;overflow:hidden;transition:opacity .3s,transform .3s,filter .3s;}
-  .gantt-row{transition:opacity .3s,filter .3s;}
+  .gantt-row{display:grid;grid-template-columns:1fr;gap:.4rem;transition:opacity .3s,filter .3s;}
   .gantt-row.dim{opacity:.28;filter:grayscale(.6);}
+  .gantt-label{display:flex;align-items:center;justify-content:space-between;gap:.5rem;}
+  @media(min-width:768px){
+    .gantt-head{display:grid;grid-template-columns:190px 1fr;gap:.6rem;}
+    .gantt-row{grid-template-columns:190px 1fr;align-items:center;gap:.6rem;}
+    .gantt-range{display:none;}
+  }
+
+  /* ---------- Tableau du devis : cartes empilées sur mobile ---------- */
+  @media(max-width:767px){
+    .rtable thead{display:none;}
+    .rtable, .rtable tbody, .rtable tfoot, .rtable tr, .rtable td{display:block;width:100%;}
+    .rtable tr{border:1px solid #e2e8f0;border-radius:1rem;padding:.9rem;margin-bottom:.85rem;background:#fff;}
+    .rtable td{border:none !important;padding:.3rem 0 !important;text-align:left !important;white-space:normal !important;}
+    .rtable tbody td:nth-child(1)::before{content:"Phase / Lot";}
+    .rtable tbody td:nth-child(2)::before{content:"Livrables clés";}
+    .rtable tbody td:nth-child(3)::before{content:"Planning cible";}
+    .rtable tbody td:nth-child(4)::before{content:"Part";}
+    .rtable tbody td:nth-child(5)::before{content:"Montant HT";}
+    .rtable tfoot td:nth-child(1)::before{content:"Total";}
+    .rtable tfoot td:nth-child(2)::before{content:"Part";}
+    .rtable tfoot td:nth-child(3)::before{content:"Montant HT";}
+    .rtable tbody td::before,.rtable tfoot td::before{
+      display:block;font-size:.62rem;font-weight:800;text-transform:uppercase;
+      letter-spacing:.1em;color:#94a3b8;margin-bottom:.15rem;}
+    .rtable tfoot tr{background:#f8fafc;}
+  }
 
   /* ---------- Accordion ---------- */
   .acc-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .38s cubic-bezier(.22,1,.36,1);}
@@ -165,10 +195,6 @@
   ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:6px;border:2px solid #eef2f7;}
   ::-webkit-scrollbar-thumb:hover{background:#94a3b8;}
 
-  /* ---------- Signature ---------- */
-  .sig-input{border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem;font-size:.82rem;width:100%;background:#fff;transition:.2s;}
-  .sig-input:focus{outline:none;border-color:#1E3A8A;box-shadow:0 0 0 3px rgba(30,58,138,.12);}
-
   @media(min-width:768px){ #mobileBar{display:none;} }
 
   /* ================= PRINT ================= */
@@ -196,6 +222,10 @@
     section{box-shadow:none !important;}
     a{text-decoration:none;color:inherit !important;}
     .gantt-track{background:#f1f5f9 !important;}
+    .gantt-head{display:grid !important;grid-template-columns:190px 1fr !important;gap:.6rem !important;}
+    .gantt-row{grid-template-columns:190px 1fr !important;align-items:center !important;gap:.6rem !important;}
+    .gantt-bar span{display:inline !important;}
+    .gantt-range{display:none !important;}
   }
 </style>
 </head>
@@ -224,9 +254,6 @@
     </div>
 
     <div class="flex items-center gap-2 sm:gap-3">
-      <a href="#signature" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shadow-sm">
-        Valider l'offre
-      </a>
       <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-navy hover:bg-navy-deep text-white text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
         <span class="hidden sm:inline">Exporter PDF</span>
@@ -440,47 +467,61 @@
     </div>
 
     <!-- Gantt -->
-    <div class="rounded-2xl border border-slate-200 bg-white p-4 mb-6 overflow-x-auto">
-      <div style="min-width:720px">
-        <div class="grid items-center mb-2" style="grid-template-columns:190px repeat(12,1fr)">
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 mb-6">
+      <div class="gantt-chart">
+        <div class="gantt-head">
           <div class="text-[10px] font-bold uppercase tracking-exec text-slate-400">Phase</div>
-          <div class="text-center text-[10px] font-bold text-slate-400 mono">S1</div>
-          <div class="text-center text-[10px] font-bold text-slate-400 mono">S2</div>
-          <div class="text-center text-[10px] font-bold text-slate-400 mono">S3</div>
-          <div class="text-center text-[10px] font-bold text-slate-400 mono">S4</div>
-          <div class="text-center text-[10px] font-bold text-slate-400 mono">S5</div>
-          <div class="text-center text-[10px] font-bold text-slate-400 mono">S6</div>
-          <div class="text-center text-[10px] font-bold text-slate-400 mono">S7</div>
-          <div class="text-center text-[10px] font-bold text-slate-400 mono">S8</div>
-          <div class="text-center text-[10px] font-bold text-slate-400 mono">S9</div>
-          <div class="text-center text-[10px] font-bold text-slate-400 mono">S10</div>
-          <div class="text-center text-[10px] font-bold text-slate-400 mono">S11</div>
-          <div class="text-center text-[10px] font-bold text-slate-400 mono">S12</div>
+          <div class="gantt-axis">
+            <div class="text-center text-[10px] font-bold text-slate-400 mono">S1</div>
+            <div class="text-center text-[10px] font-bold text-slate-400 mono">S2</div>
+            <div class="text-center text-[10px] font-bold text-slate-400 mono">S3</div>
+            <div class="text-center text-[10px] font-bold text-slate-400 mono">S4</div>
+            <div class="text-center text-[10px] font-bold text-slate-400 mono">S5</div>
+            <div class="text-center text-[10px] font-bold text-slate-400 mono">S6</div>
+            <div class="text-center text-[10px] font-bold text-slate-400 mono">S7</div>
+            <div class="text-center text-[10px] font-bold text-slate-400 mono">S8</div>
+            <div class="text-center text-[10px] font-bold text-slate-400 mono">S9</div>
+            <div class="text-center text-[10px] font-bold text-slate-400 mono">S10</div>
+            <div class="text-center text-[10px] font-bold text-slate-400 mono">S11</div>
+            <div class="text-center text-[10px] font-bold text-slate-400 mono">S12</div>
+          </div>
         </div>
-        <div class="hairline mb-3"></div>
+        <div class="hairline"></div>
 
-        <div class="grid items-center gantt-row mb-2.5" data-phase="phase0" style="grid-template-columns:190px repeat(12,1fr)">
-          <div class="text-xs font-bold text-navy pr-3">Phase 0 — Conception</div>
-          <div class="gantt-track col-span-2" style="grid-column:2 / span 2">
-            <div class="gantt-bar bg-gradient-to-r from-emerald-600 to-emerald-500">Sem. 1-2 • Socle</div>
+        <div class="gantt-row" data-phase="phase0">
+          <div class="gantt-label">
+            <span class="text-xs font-bold text-navy">Phase 0 — Conception</span>
+            <span class="gantt-range text-[10px] font-bold text-slate-400 mono">Sem. 1-2</span>
+          </div>
+          <div class="gantt-track">
+            <div class="gantt-bar bg-gradient-to-r from-emerald-600 to-emerald-500" style="grid-column:1 / span 2"><span class="hidden md:inline">Sem. 1-2 • Socle</span></div>
           </div>
         </div>
-        <div class="grid items-center gantt-row mb-2.5" data-phase="lot1" style="grid-template-columns:190px repeat(12,1fr)">
-          <div class="text-xs font-bold text-navy pr-3">Lot 1 — Commercial</div>
-          <div class="gantt-track" style="grid-column:4 / span 3">
-            <div class="gantt-bar bg-gradient-to-r from-navy-mid to-blue-600">Sem. 3-5 • Livraison 1/3</div>
+        <div class="gantt-row" data-phase="lot1">
+          <div class="gantt-label">
+            <span class="text-xs font-bold text-navy">Lot 1 — Commercial</span>
+            <span class="gantt-range text-[10px] font-bold text-slate-400 mono">Sem. 3-5</span>
+          </div>
+          <div class="gantt-track">
+            <div class="gantt-bar bg-gradient-to-r from-navy-mid to-blue-600" style="grid-column:3 / span 3"><span class="hidden md:inline">Sem. 3-5 • Livraison 1/3</span></div>
           </div>
         </div>
-        <div class="grid items-center gantt-row mb-2.5" data-phase="lot2" style="grid-template-columns:190px repeat(12,1fr)">
-          <div class="text-xs font-bold text-navy pr-3">Lot 2 — Flotte & Stock</div>
-          <div class="gantt-track" style="grid-column:7 / span 3">
-            <div class="gantt-bar bg-gradient-to-r from-indigo-700 to-indigo-600">Sem. 6-8 • Livraison 2/3</div>
+        <div class="gantt-row" data-phase="lot2">
+          <div class="gantt-label">
+            <span class="text-xs font-bold text-navy">Lot 2 — Flotte & Stock</span>
+            <span class="gantt-range text-[10px] font-bold text-slate-400 mono">Sem. 6-8</span>
+          </div>
+          <div class="gantt-track">
+            <div class="gantt-bar bg-gradient-to-r from-indigo-700 to-indigo-600" style="grid-column:6 / span 3"><span class="hidden md:inline">Sem. 6-8 • Livraison 2/3</span></div>
           </div>
         </div>
-        <div class="grid items-center gantt-row" data-phase="lot3" style="grid-template-columns:190px repeat(12,1fr)">
-          <div class="text-xs font-bold text-navy pr-3">Lot 3 — RH & Finance</div>
-          <div class="gantt-track" style="grid-column:10 / span 4">
-            <div class="gantt-bar bg-gradient-to-r from-teal-700 to-emerald-600">Sem. 9-11/12 • Livraison 3/3</div>
+        <div class="gantt-row" data-phase="lot3">
+          <div class="gantt-label">
+            <span class="text-xs font-bold text-navy">Lot 3 — RH & Finance</span>
+            <span class="gantt-range text-[10px] font-bold text-slate-400 mono">Sem. 9-12</span>
+          </div>
+          <div class="gantt-track">
+            <div class="gantt-bar bg-gradient-to-r from-teal-700 to-emerald-600" style="grid-column:9 / span 4"><span class="hidden md:inline">Sem. 9-11/12 • Livraison 3/3</span></div>
           </div>
         </div>
       </div>
@@ -635,8 +676,8 @@
 
     <!-- PANEL : LOTS -->
     <div class="fin-panel active" data-panel="lot">
-      <div class="overflow-x-auto rounded-2xl border border-slate-200 mb-6">
-        <table class="w-full text-left border-collapse">
+      <div class="md:overflow-x-auto md:rounded-2xl md:border md:border-slate-200 mb-6">
+        <table class="rtable w-full text-left border-collapse">
           <thead>
             <tr class="bg-navy text-white text-[11px] uppercase tracking-exec">
               <th class="py-4 px-5 font-bold">Phase / Lot de Livraison</th>
@@ -779,69 +820,6 @@
           <li>• <strong>Contrat de Maintenance & Évolution (Optionnel) :</strong> Après la période de garantie de 2 mois, forfait mensuel de <strong class="mono">1 500 DH HT / mois</strong> (supervision, backups, assistance prioritaire).</li>
         </ul>
       </div>
-    </div>
-  </section>
-
-  <!-- ============ SECTION 5 : SIGNATURE ============ -->
-  <section id="signature" class="page-break surface rounded-3xl p-6 sm:p-10 mb-8 scroll-mt-24 reveal">
-    <div class="mb-6">
-      <span class="text-[11px] font-extrabold uppercase tracking-exec text-emerald-700">05 • Validation & Lancement</span>
-      <h2 class="h-section font-extrabold text-navy mt-1">Bon pour Accord</h2>
-      <p class="text-xs sm:text-sm text-slate-500 mt-1">La signature de la présente proposition déclenche immédiatement la Semaine 1 (Atelier de conception & mise en place).</p>
-    </div>
-
-    <div class="grid sm:grid-cols-2 gap-6">
-      <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between min-h-[190px] avoid-break">
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-exec text-slate-400">Pour le Prestataire</div>
-          <div class="text-lg font-extrabold text-navy mt-1">MOROKORE</div>
-          <div class="text-xs text-slate-500">Direction Technique & Développement ERP</div>
-        </div>
-        <div class="pt-4 border-t border-dashed border-slate-300 text-xs text-slate-400">Signature et Cachet Morokore</div>
-      </div>
-
-      <div class="p-6 rounded-2xl border-2 border-navy-mid/25 bg-blue-50/20 flex flex-col justify-between min-h-[190px] avoid-break">
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-exec text-navy-mid">Bon pour accord — Le Client</div>
-          <div class="text-lg font-extrabold text-navy mt-1">EARTH WHEELS MOROCCO SOLUTIONS</div>
-          <div class="text-xs text-slate-500">Direction Générale</div>
-        </div>
-        <!-- Live signature preview -->
-        <div class="pt-4 border-t border-dashed border-slate-300">
-          <div class="text-[11px] text-slate-500 mb-1">Précédé de la mention « Bon pour accord »</div>
-          <div class="font-extrabold text-navy text-base leading-tight">
-            <span id="sigName" class="text-slate-400">Nom & Prénom</span>
-          </div>
-          <div class="text-xs text-slate-600" id="sigTitle">Fonction</div>
-          <div class="text-[11px] text-slate-400 mono mt-0.5" id="sigDate">Date</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Sign-off inputs (screen only) -->
-    <div class="no-print mt-6 rounded-2xl border border-navy-mid/25 bg-gradient-to-b from-blue-50/60 to-white p-5">
-      <div class="flex items-center gap-2 mb-4">
-        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-        <span class="text-xs font-bold text-navy uppercase tracking-exec">Signature électronique de validation</span>
-      </div>
-      <div class="grid sm:grid-cols-3 gap-3 mb-4">
-        <div>
-          <label class="block text-[11px] font-bold text-slate-500 mb-1">Nom & Prénom</label>
-          <input id="inName" type="text" class="sig-input" placeholder="Ex : Youssef El Amrani" oninput="updateSig()">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-500 mb-1">Fonction</label>
-          <input id="inTitle" type="text" class="sig-input" placeholder="Ex : Directeur Général" oninput="updateSig()">
-        </div>
-        <div>
-          <label class="block text-[11px] font-bold text-slate-500 mb-1">Date</label>
-          <input id="inDate" type="date" class="sig-input mono" oninput="updateSig()">
-        </div>
-      </div>
-      <button onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition shadow-sm cursor-pointer">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-        Exporter / Imprimer en PDF
-      </button>
     </div>
   </section>
 
@@ -1181,24 +1159,6 @@ function switchFin(view, btn){
   });
 }
 
-/* ===================== SIGNATURE ===================== */
-function fmtDate(v){
-  if(!v) return 'Date';
-  const d = new Date(v);
-  if(isNaN(d)) return v;
-  return d.toLocaleDateString('fr-FR', {day:'2-digit', month:'long', year:'numeric'});
-}
-function updateSig(){
-  const name  = document.getElementById('inName').value.trim();
-  const title = document.getElementById('inTitle').value.trim();
-  const date  = document.getElementById('inDate').value;
-  const nEl = document.getElementById('sigName');
-  nEl.textContent = name || 'Nom & Prénom';
-  nEl.classList.toggle('text-slate-400', !name);
-  document.getElementById('sigTitle').textContent = title || 'Fonction';
-  document.getElementById('sigDate').textContent  = fmtDate(date);
-}
-
 /* ===================== SCROLL: PROGRESS + REVEAL ===================== */
 (function(){
   const bar = document.getElementById('progress');
@@ -1220,7 +1180,6 @@ function updateSig(){
 /* ===================== INIT ===================== */
 renderFlow();
 renderModules(modulesData);
-updateSig();
 </script>
 </body>
 </html>
