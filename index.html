@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morokore × Earth Wheels — Proposition Technique & Financière ERP</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy:      { DEFAULT: '#0B1F3A', deep: '#061326', mid: '#1E3A8A', soft: '#163A6B' },
+          gold:      { DEFAULT: '#D97706', soft: '#F59E0B', tint: '#FFFBEB' },
+          emerald:   { DEFAULT: '#059669' },
+          alabaster: '#F8FAFC'
+        },
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace']
+        },
+        boxShadow: {
+          lux:   '0 20px 45px -22px rgba(6,19,38,.35)',
+          luxLg: '0 40px 80px -30px rgba(6,19,38,.45)'
+        }
+      }
+    }
+  }
+</script>
+
+<style>
+  :root{
+    --navy-deep:#061326; --navy:#0B1F3A; --navy-mid:#1E3A8A;
+    --gold:#D97706; --emerald:#059669;
+    --line:rgba(148,163,184,.28);
+  }
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+    background-color:#eef2f7;
+    background-image:
+      radial-gradient(900px 520px at 12% -8%, rgba(30,58,138,.10), transparent 60%),
+      radial-gradient(760px 460px at 106% 4%, rgba(217,119,6,.09), transparent 62%),
+      radial-gradient(820px 620px at 50% 118%, rgba(5,150,105,.08), transparent 60%);
+    color:#0f172a;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums;}
+  .tracking-exec{letter-spacing:.16em;}
+
+  /* ---------- Display typography ---------- */
+  .h-display  {font-size:clamp(1.55rem,3.9vw,2.7rem); line-height:1.13; letter-spacing:-.022em;}
+  .h-section  {font-size:clamp(1.22rem,2.3vw,1.7rem); line-height:1.2;  letter-spacing:-.014em;}
+  .h-card     {font-size:clamp(.95rem,1.5vw,1.08rem); line-height:1.35;}
+  .body-lux   {font-size:clamp(.82rem,1.05vw,.95rem); line-height:1.72;}
+
+  /* ---------- Surfaces & depth ---------- */
+  .brand-gradient{background:linear-gradient(135deg,#061326 0%,#0B1F3A 52%,#163A6B 100%);}
+  .mesh-hero::before{
+    content:'';position:absolute;inset:0;pointer-events:none;
+    background:
+      radial-gradient(620px 320px at 8% 0%, rgba(59,130,246,.28), transparent 60%),
+      radial-gradient(560px 360px at 96% 12%, rgba(217,119,6,.22), transparent 62%),
+      radial-gradient(520px 420px at 60% 110%, rgba(5,150,105,.20), transparent 62%);
+  }
+  .dot-grid::after{
+    content:'';position:absolute;inset:0;pointer-events:none;opacity:.16;
+    background-image:radial-gradient(#93c5fd 1px, transparent 1px);
+    background-size:26px 26px;
+    -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);
+            mask-image:linear-gradient(180deg,#000,transparent 85%);
+  }
+  .glass-card{
+    background:rgba(255,255,255,.075);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.15);
+  }
+  .surface{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(6,19,38,.04);}
+  .hairline{background:linear-gradient(90deg,transparent,rgba(148,163,184,.45),transparent);height:1px;}
+  .card-raise{transition:transform .35s cubic-bezier(.22,1,.36,1),box-shadow .35s,border-color .35s;}
+  .card-raise:hover{transform:translateY(-3px);box-shadow:0 24px 48px -26px rgba(6,19,38,.40);border-color:rgba(30,58,138,.38);}
+
+  .watermark{position:absolute;pointer-events:none;opacity:.07;color:#0B1F3A;}
+
+  /* ---------- Reading progress ---------- */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:90;
+    background:linear-gradient(90deg,#1E3A8A,#D97706 62%,#059669);
+    box-shadow:0 0 12px rgba(217,119,6,.5);transition:width .1s linear;}
+
+  /* ---------- Reveal ---------- */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);}
+  .reveal.in-view{opacity:1;transform:none;}
+
+  /* ---------- Chips / tabs ---------- */
+  .chip{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .85rem;border-radius:.7rem;
+    font-size:.74rem;font-weight:700;background:#f1f5f9;color:#475569;border:1px solid transparent;transition:.25s;cursor:pointer;}
+  .chip:hover{background:#e2e8f0;color:#0B1F3A;}
+  .chip.active{background:#0B1F3A;color:#fff;box-shadow:0 10px 24px -14px rgba(11,31,58,.9);}
+  .chip.lot1.active{background:#1E3A8A;}
+  .chip.lot2.active{background:#3730a3;}
+  .chip.lot3.active{background:#0f766e;}
+  .chip.socle.active{background:#059669;}
+
+  /* ---------- Flow diagram ---------- */
+  .flow-step{position:relative;text-align:left;border-radius:1rem;padding:1rem;border:1px solid var(--line);
+    background:#fff;transition:.3s;cursor:pointer;}
+  .flow-step:hover{border-color:rgba(30,58,138,.4);transform:translateY(-2px);}
+  .flow-step.active{border-color:#1E3A8A;background:#F8FAFF;box-shadow:0 20px 40px -26px rgba(30,58,138,.7);}
+  .flow-step.active .flow-num{background:#0B1F3A;color:#fff;border-color:#0B1F3A;}
+  .flow-num{width:2rem;height:2rem;border-radius:.65rem;display:grid;place-items:center;font-weight:800;font-size:.8rem;
+    background:#F1F5F9;color:#0B1F3A;border:1px solid var(--line);transition:.3s;}
+  .flow-arrow{display:none;}
+  @media(min-width:768px){
+    .flow-arrow{display:grid;position:absolute;top:50%;right:-9px;transform:translateY(-50%);
+      width:18px;height:18px;place-items:center;color:#94a3b8;font-size:.7rem;z-index:5;}
+    .flow-step:last-child .flow-arrow{display:none;}
+  }
+
+  /* ---------- Gantt ---------- */
+  .gantt-track{position:relative;height:2.1rem;border-radius:.55rem;background:repeating-linear-gradient(90deg,#f1f5f9 0 calc(100%/12 - 1px),#e2e8f0 calc(100%/12 - 1px) calc(100%/12));}
+  .gantt-bar{height:100%;border-radius:.55rem;display:flex;align-items:center;padding:0 .65rem;font-size:.68rem;font-weight:800;
+    color:#fff;white-space:nowrap;overflow:hidden;transition:opacity .3s,transform .3s,filter .3s;}
+  .gantt-row{transition:opacity .3s,filter .3s;}
+  .gantt-row.dim{opacity:.28;filter:grayscale(.6);}
+
+  /* ---------- Accordion ---------- */
+  .acc-body{display:grid;grid-template-rows:1fr;transition:grid-template-rows .38s cubic-bezier(.22,1,.36,1);}
+  .acc-body.closed{grid-template-rows:0fr;}
+  .acc-body>div{overflow:hidden;}
+
+  /* ---------- Drawer ---------- */
+  #drawer{position:fixed;inset:0;z-index:120;pointer-events:none;}
+  #drawer.open{pointer-events:auto;}
+  #drawerBackdrop{position:absolute;inset:0;background:rgba(6,19,38,.55);backdrop-filter:blur(3px);opacity:0;transition:opacity .35s;}
+  #drawer.open #drawerBackdrop{opacity:1;}
+  #drawerPanel{position:absolute;top:0;right:0;height:100%;width:min(520px,100%);background:#fff;
+    box-shadow:-30px 0 70px -30px rgba(6,19,38,.6);transform:translateX(102%);transition:transform .42s cubic-bezier(.22,1,.36,1);
+    display:flex;flex-direction:column;overflow:hidden;}
+  #drawer.open #drawerPanel{transform:translateX(0);}
+
+  /* ---------- Fin toggle ---------- */
+  .fin-panel{display:none;}
+  .fin-panel.active{display:block;animation:fade .45s ease both;}
+  @keyframes fade{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:none;}}
+  .seg-btn{padding:.55rem 1rem;border-radius:.7rem;font-size:.78rem;font-weight:800;color:#475569;transition:.25s;cursor:pointer;}
+  .seg-btn.active{background:#0B1F3A;color:#fff;box-shadow:0 12px 26px -16px rgba(11,31,58,.9);}
+
+  /* ---------- Mobile action bar ---------- */
+  #mobileBar{position:fixed;left:0;right:0;bottom:0;z-index:100;
+    background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line);
+    padding:.4rem .5rem calc(.4rem + env(safe-area-inset-bottom));}
+  #mobileBar a,#mobileBar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:.15rem;
+    padding:.45rem .2rem;border-radius:.7rem;font-size:.62rem;font-weight:800;color:#475569;transition:.2s;}
+  #mobileBar a:active,#mobileBar button:active{background:#f1f5f9;}
+  #mobileBar .hot{color:#0B1F3A;}
+
+  /* ---------- Custom scrollbar ---------- */
+  ::-webkit-scrollbar{width:9px;height:9px;}
+  ::-webkit-scrollbar-track{background:#eef2f7;}
+  ::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:6px;border:2px solid #eef2f7;}
+  ::-webkit-scrollbar-thumb:hover{background:#94a3b8;}
+
+  /* ---------- Signature ---------- */
+  .sig-input{border:1px solid var(--line);border-radius:.6rem;padding:.5rem .7rem;font-size:.82rem;width:100%;background:#fff;transition:.2s;}
+  .sig-input:focus{outline:none;border-color:#1E3A8A;box-shadow:0 0 0 3px rgba(30,58,138,.12);}
+
+  @media(min-width:768px){ #mobileBar{display:none;} }
+
+  /* ================= PRINT ================= */
+  @media print{
+    @page{size:A4;margin:12mm 12mm;}
+    html,body{background:#fff !important;color:#0B1F3A !important;}
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    .no-print,#mobileBar,#drawer,#progress,.flow-arrow{display:none !important;}
+    .reveal{opacity:1 !important;transform:none !important;}
+    .acc-body{grid-template-rows:1fr !important;}
+    .fin-panel{display:block !important;animation:none !important;}
+    .roadmap-card{display:block !important;opacity:1 !important;filter:none !important;}
+    .gantt-row{opacity:1 !important;filter:none !important;}
+    .hairline{background:#cbd5e1 !important;}
+
+    /* Ink-saving: lighten dark containers, keep text legible */
+    .brand-gradient{background:#fff !important;border:1px solid #cbd5e1 !important;box-shadow:none !important;}
+    .brand-gradient *{color:#0B1F3A !important;text-shadow:none !important;}
+    .mesh-hero::before,.dot-grid::after,.watermark{display:none !important;}
+    .glass-card{background:#f8fafc !important;border-color:#e2e8f0 !important;box-shadow:none !important;}
+
+    .surface,.card-raise{box-shadow:none !important;transform:none !important;break-inside:avoid;}
+    .avoid-break{break-inside:avoid;page-break-inside:avoid;}
+    .page-break{page-break-before:always;break-before:page;}
+    section{box-shadow:none !important;}
+    a{text-decoration:none;color:inherit !important;}
+    .gantt-track{background:#f1f5f9 !important;}
+  }
+</style>
+</head>
+
+<body class="antialiased selection:bg-blue-900 selection:text-white pb-24 md:pb-0">
+
+<!-- Reading progress -->
+<div id="progress" class="no-print" aria-hidden="true"></div>
+
+<!-- ===================== NAV ===================== -->
+<nav class="no-print sticky top-0 z-50 bg-white/92 backdrop-blur-md border-b border-slate-200/90">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+    <a href="#top" class="flex items-center gap-3 group">
+      <div class="w-9 h-9 rounded-xl brand-gradient flex items-center justify-center text-white font-extrabold text-lg shadow-md group-hover:scale-105 transition">M</div>
+      <div>
+        <div class="font-extrabold text-navy tracking-tight text-base sm:text-lg leading-none">MOROKORE</div>
+        <div class="text-[11px] font-medium text-slate-500 mt-0.5 hidden sm:block">Solutions Digitales & Ingénierie ERP</div>
+      </div>
+    </a>
+
+    <div class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-600">
+      <a href="#vision" class="hover:text-navy-mid transition">Vision & Architecture</a>
+      <a href="#roadmap" class="hover:text-navy-mid transition">Plan 2 à 3 Mois</a>
+      <a href="#modules" class="hover:text-navy-mid transition">22 Modules</a>
+      <a href="#devis" class="hover:text-navy-mid transition">Devis & Conditions</a>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a href="#signature" class="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+        Valider l'offre
+      </a>
+      <button onclick="window.print()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-navy hover:bg-navy-deep text-white text-xs sm:text-sm font-semibold transition shadow-sm cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+        <span class="hidden sm:inline">Exporter PDF</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== MAIN ===================== -->
+<div id="top" class="max-w-6xl mx-auto px-4 sm:px-6 pt-6 sm:pt-10">
+
+  <!-- ============ HERO ============ -->
+  <header class="brand-gradient mesh-hero dot-grid rounded-3xl text-white p-6 sm:p-11 lg:p-14 shadow-luxLg relative overflow-hidden mb-8">
+    <!-- Route / transport line-art watermark -->
+    <svg class="watermark text-blue-200" style="right:-40px;bottom:-30px;width:520px" viewBox="0 0 400 260" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+      <path d="M8 220 C 90 220, 120 150, 200 150 S 310 90, 392 40"/>
+      <path d="M8 236 C 96 236, 128 168, 208 168 S 318 108, 392 60" stroke-dasharray="5 7"/>
+      <circle cx="200" cy="150" r="6"/><circle cx="392" cy="40" r="6"/><circle cx="8" cy="220" r="6"/>
+      <rect x="150" y="196" width="60" height="30" rx="4"/>
+      <rect x="214" y="206" width="26" height="20" rx="3"/>
+      <circle cx="166" cy="230" r="7"/><circle cx="226" cy="230" r="7"/>
+      <path d="M60 40 L60 110 L120 110" stroke-dasharray="3 6"/>
+      <path d="M300 180 L360 180 L360 120" stroke-dasharray="3 6"/>
+    </svg>
+
+    <div class="relative z-10 grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-7 space-y-5">
+        <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-bold uppercase tracking-exec text-blue-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Proposition Officielle • Morokore
+        </div>
+
+        <h1 class="h-display font-extrabold">
+          Votre Plateforme ERP Intégrée, Déployée en
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-sky-200 to-emerald-300">2 à 3 Mois</span>
+        </h1>
+
+        <p class="text-blue-100/90 text-sm sm:text-base lg:text-lg leading-relaxed max-w-2xl">
+          Conçue spécialement par <strong>Morokore</strong> pour <strong>EARTH WHEELS MOROCCO SOLUTIONS</strong> : pilotez vos bons de commande clients, votre flotte, votre stock CMUP, vos attachements signés et votre rentabilité nette en temps réel, avec un engagement maximal pour livrer dans les plus brefs délais.
+        </p>
+
+        <div class="pt-2 flex flex-wrap gap-3 text-xs font-semibold">
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-white">⚡ Délai : 2 à 3 Mois (Livraison rapide prioritaire)</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-white">📱 100% Compatible Mobile & Web</span>
+          <span class="px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-white">🔒 Conformité CNDP (Loi 09-08)</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="glass-card rounded-2xl p-6 sm:p-7 space-y-5 shadow-xl">
+          <div class="flex items-center justify-between border-b border-white/15 pb-4">
+            <div>
+              <div class="text-[11px] uppercase tracking-exec text-blue-200 font-semibold">Préparé pour</div>
+              <div class="text-base sm:text-lg font-extrabold text-white mt-0.5">EARTH WHEELS MOROCCO SOLUTIONS</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4 text-xs sm:text-sm">
+            <div>
+              <span class="text-blue-200/80 block text-xs">Prestataire</span>
+              <span class="font-bold text-white">Morokore</span>
+            </div>
+            <div>
+              <span class="text-blue-200/80 block text-xs">Réf. Offre</span>
+              <span class="font-bold text-white mono">MRK-EW-2026-01</span>
+            </div>
+            <div>
+              <span class="text-blue-200/80 block text-xs">Date d'émission</span>
+              <span class="font-bold text-white mono">14 Déc. 2026</span>
+            </div>
+            <div>
+              <span class="text-blue-200/80 block text-xs">Horizon de Livraison</span>
+              <span class="font-bold text-emerald-300 mono">2 à 3 Mois (8-12 Sem.)</span>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/15 flex items-baseline justify-between">
+            <div>
+              <span class="text-xs text-blue-200 block">Investissement Global</span>
+              <span class="text-[11px] text-emerald-300 font-medium">Offre Partenaire Lancement</span>
+            </div>
+            <div class="text-right">
+              <span class="text-2xl sm:text-3xl font-extrabold text-white mono">35 000</span>
+              <span class="text-sm font-bold text-blue-200 ml-1">DH HT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ KEY METRICS ============ -->
+  <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5 mb-10 reveal">
+    <div class="surface card-raise rounded-2xl p-5">
+      <div class="w-10 h-10 rounded-xl bg-blue-50 text-navy-mid flex items-center justify-center mb-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+      </div>
+      <div class="text-[11px] font-bold uppercase tracking-exec text-slate-400">Budget Forfaitaire</div>
+      <div class="text-xl sm:text-2xl font-extrabold text-navy mt-1 mono">35 000 <span class="text-xs font-semibold text-slate-500">DH HT</span></div>
+      <div class="text-xs text-emerald-600 font-semibold mt-1">Tout compris (22 modules)</div>
+    </div>
+
+    <div class="surface card-raise rounded-2xl p-5">
+      <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center mb-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+      </div>
+      <div class="text-[11px] font-bold uppercase tracking-exec text-slate-400">Délai de Livraison</div>
+      <div class="text-xl sm:text-2xl font-extrabold text-navy mt-1">2 à 3 Mois</div>
+      <div class="text-xs text-emerald-600 font-semibold mt-1">Mobilisation max au plus vite</div>
+    </div>
+
+    <div class="surface card-raise rounded-2xl p-5">
+      <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-700 flex items-center justify-center mb-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+      </div>
+      <div class="text-[11px] font-bold uppercase tracking-exec text-slate-400">Périmètre Couvert</div>
+      <div class="text-xl sm:text-2xl font-extrabold text-navy mt-1 mono">22 Modules</div>
+      <div class="text-xs text-slate-500 font-medium mt-1">Livraison itérative en 3 lots</div>
+    </div>
+
+    <div class="surface card-raise rounded-2xl p-5">
+      <div class="w-10 h-10 rounded-xl bg-gold-tint text-gold flex items-center justify-center mb-3">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+      </div>
+      <div class="text-[11px] font-bold uppercase tracking-exec text-slate-400">Garantie & Suivi</div>
+      <div class="text-xl sm:text-2xl font-extrabold text-navy mt-1 mono">2 Mois <span class="text-xs font-semibold text-slate-500">Offerts</span></div>
+      <div class="text-xs text-slate-500 font-medium mt-1">Formation & reprise données</div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 1 : VISION + FLUX DE VALEUR ============ -->
+  <section id="vision" class="surface rounded-3xl p-6 sm:p-10 mb-8 scroll-mt-24 relative overflow-hidden reveal">
+    <svg class="watermark" style="right:-30px;top:-20px;width:300px" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <rect x="30" y="30" width="140" height="140" rx="18"/>
+      <rect x="55" y="55" width="90" height="90" rx="12"/>
+      <path d="M30 70 h140 M70 30 v140"/>
+    </svg>
+
+    <div class="relative flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-exec text-navy-mid">01 • Notre Approche</span>
+        <h2 class="h-section font-extrabold text-navy mt-1">Pourquoi choisir Morokore pour votre ERP Transport ?</h2>
+      </div>
+      <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 text-navy text-xs font-bold self-start">Zéro double saisie • Pilotage 360°</span>
+    </div>
+
+    <p class="relative text-slate-600 text-sm sm:text-base leading-relaxed mb-8 max-w-4xl">
+      Nous avons analysé en profondeur les spécificités opérationnelles d'<strong>EARTH WHEELS MOROCCO SOLUTIONS</strong>. Notre engagement est de remplacer vos fichiers Excel dispersés par une <strong>source unique de vérité</strong>, accessible sur ordinateur, tablette et smartphone, où chaque rotation terrain met automatiquement à jour vos attachements, vos coûts véhicules et votre rentabilité.
+    </p>
+
+    <!-- ---- Interactive value-flow diagram ---- -->
+    <div class="relative rounded-2xl border border-slate-200 bg-gradient-to-b from-slate-50 to-white p-4 sm:p-6 mb-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+        <h3 class="font-extrabold text-navy text-sm sm:text-base">Chaîne de valeur temps réel — cliquez sur une étape</h3>
+        <div class="inline-flex items-center gap-2 text-[11px] font-bold text-slate-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Flux connecté
+        </div>
+      </div>
+
+      <div id="flowGrid" class="grid grid-cols-2 md:grid-cols-5 gap-3"></div>
+
+      <!-- Live impact panel -->
+      <div id="flowDetail" class="mt-4 rounded-2xl border border-navy-mid/25 bg-white p-5 shadow-sm avoid-break"></div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-navy-mid/40 transition card-raise">
+        <div class="text-2xl mb-3">📊</div>
+        <h3 class="h-card font-bold text-navy mb-1.5">Maîtrise du Cycle BC</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">Distinction stricte entre <strong>Consommé</strong>, <strong>Facturé</strong> et <strong>Encaissé</strong>, avec alertes automatiques aux seuils de 50%, 70%, 80% et 95% de consommation.</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-navy-mid/40 transition card-raise">
+        <div class="text-2xl mb-3">⚖️</div>
+        <h3 class="h-card font-bold text-navy mb-1.5">Ventilation Multi-BC</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">Répartition automatique des dépenses (carburant, entretien, pièces, salaires) selon l'affectation active du véhicule à la date exacte de l'opération.</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-navy-mid/40 transition card-raise">
+        <div class="text-2xl mb-3">⚙️</div>
+        <h3 class="h-card font-bold text-navy mb-1.5">Stock CMUP & Flotte</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">Calcul automatique du Coût Moyen Unitaire Pondéré à chaque entrée en magasin et imputation directe sur le véhicule lors des sorties atelier.</p>
+      </div>
+      <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 hover:border-navy-mid/40 transition card-raise">
+        <div class="text-2xl mb-3">📱</div>
+        <h3 class="h-card font-bold text-navy mb-1.5">Expérience Mobile-First</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">Interface rapide, intuitive et fluide sur smartphone permettant la saisie terrain (pleins carburant, rotations, incidents) et le suivi direction en mobilité.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 2 : ROADMAP / GANTT ============ -->
+  <section id="roadmap" class="surface rounded-3xl p-6 sm:p-10 mb-8 scroll-mt-24 reveal">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-exec text-emerald-700">02 • Engagement Délai & Méthodologie</span>
+        <h2 class="h-section font-extrabold text-navy mt-1">Plan d'Action : Livraison en 2 à 3 Mois</h2>
+      </div>
+      <div class="px-4 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs sm:text-sm font-bold self-start">🚀 Engagement Morokore : Livraison dans les plus brefs délais</div>
+    </div>
+
+    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-8 max-w-4xl">
+      Chez <strong>Morokore</strong>, nous mobilisons pleinement notre équipe afin de livrer la plateforme <strong>le plus brièvement possible, sur un horizon compris entre 2 et 3 mois (8 à 12 semaines)</strong> : <strong>1 à 2 semaines</strong> pour la conception et la mise en place du socle, suivies d'une <strong>livraison progressive module par module répartie sur 3 Lots</strong> avec validations continues.
+    </p>
+
+    <!-- Filters -->
+    <div class="no-print flex flex-wrap gap-2 mb-5" id="roadmapTabs">
+      <button class="chip active" data-phase="all" onclick="filterRoadmap('all',this)">Vue Complète (2 à 3 Mois)</button>
+      <button class="chip socle" data-phase="phase0" onclick="filterRoadmap('phase0',this)">Sem. 1-2 : Conception</button>
+      <button class="chip lot1" data-phase="lot1" onclick="filterRoadmap('lot1',this)">Lot 1 : Commercial (1/3)</button>
+      <button class="chip lot2" data-phase="lot2" onclick="filterRoadmap('lot2',this)">Lot 2 : Flotte & Stock (2/3)</button>
+      <button class="chip lot3" data-phase="lot3" onclick="filterRoadmap('lot3',this)">Lot 3 : RH & Finance (3/3)</button>
+    </div>
+
+    <!-- Gantt -->
+    <div class="rounded-2xl border border-slate-200 bg-white p-4 mb-6 overflow-x-auto">
+      <div style="min-width:720px">
+        <div class="grid items-center mb-2" style="grid-template-columns:190px repeat(12,1fr)">
+          <div class="text-[10px] font-bold uppercase tracking-exec text-slate-400">Phase</div>
+          <div class="text-center text-[10px] font-bold text-slate-400 mono">S1</div>
+          <div class="text-center text-[10px] font-bold text-slate-400 mono">S2</div>
+          <div class="text-center text-[10px] font-bold text-slate-400 mono">S3</div>
+          <div class="text-center text-[10px] font-bold text-slate-400 mono">S4</div>
+          <div class="text-center text-[10px] font-bold text-slate-400 mono">S5</div>
+          <div class="text-center text-[10px] font-bold text-slate-400 mono">S6</div>
+          <div class="text-center text-[10px] font-bold text-slate-400 mono">S7</div>
+          <div class="text-center text-[10px] font-bold text-slate-400 mono">S8</div>
+          <div class="text-center text-[10px] font-bold text-slate-400 mono">S9</div>
+          <div class="text-center text-[10px] font-bold text-slate-400 mono">S10</div>
+          <div class="text-center text-[10px] font-bold text-slate-400 mono">S11</div>
+          <div class="text-center text-[10px] font-bold text-slate-400 mono">S12</div>
+        </div>
+        <div class="hairline mb-3"></div>
+
+        <div class="grid items-center gantt-row mb-2.5" data-phase="phase0" style="grid-template-columns:190px repeat(12,1fr)">
+          <div class="text-xs font-bold text-navy pr-3">Phase 0 — Conception</div>
+          <div class="gantt-track col-span-2" style="grid-column:2 / span 2">
+            <div class="gantt-bar bg-gradient-to-r from-emerald-600 to-emerald-500">Sem. 1-2 • Socle</div>
+          </div>
+        </div>
+        <div class="grid items-center gantt-row mb-2.5" data-phase="lot1" style="grid-template-columns:190px repeat(12,1fr)">
+          <div class="text-xs font-bold text-navy pr-3">Lot 1 — Commercial</div>
+          <div class="gantt-track" style="grid-column:4 / span 3">
+            <div class="gantt-bar bg-gradient-to-r from-navy-mid to-blue-600">Sem. 3-5 • Livraison 1/3</div>
+          </div>
+        </div>
+        <div class="grid items-center gantt-row mb-2.5" data-phase="lot2" style="grid-template-columns:190px repeat(12,1fr)">
+          <div class="text-xs font-bold text-navy pr-3">Lot 2 — Flotte & Stock</div>
+          <div class="gantt-track" style="grid-column:7 / span 3">
+            <div class="gantt-bar bg-gradient-to-r from-indigo-700 to-indigo-600">Sem. 6-8 • Livraison 2/3</div>
+          </div>
+        </div>
+        <div class="grid items-center gantt-row" data-phase="lot3" style="grid-template-columns:190px repeat(12,1fr)">
+          <div class="text-xs font-bold text-navy pr-3">Lot 3 — RH & Finance</div>
+          <div class="gantt-track" style="grid-column:10 / span 4">
+            <div class="gantt-bar bg-gradient-to-r from-teal-700 to-emerald-600">Sem. 9-11/12 • Livraison 3/3</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase accordion -->
+    <div class="space-y-4" id="roadmapCards">
+
+      <div data-phase="phase0" class="roadmap-card avoid-break rounded-2xl border-2 border-emerald-500/30 bg-emerald-50/30 p-5 sm:p-6">
+        <button class="w-full flex flex-wrap items-center justify-between gap-3 text-left" onclick="toggleAcc(this)">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-[11px] font-extrabold uppercase mono">Semaines 1 à 2</span>
+            <h3 class="h-card font-extrabold text-navy">Conception, Architecture & Mise en Place</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">Socle Technique & UX</span>
+            <svg class="acc-ico w-4 h-4 text-slate-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </button>
+        <div class="acc-body mt-4"><div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">Atelier de cadrage rapide, modélisation de la base de données centrale, configuration de l'hébergement sécurisé (SSL), intégration de la charte bleu foncé Earth Wheels et mise en ligne des premiers modules d'administration.</p>
+          <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-700">
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">✓ Validation règles métier</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">✓ Modèle DB & Sécurité</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">✓ Mod. 01 Paramétrage</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200">✓ Mod. 02 Utilisateurs & Audit</span>
+          </div>
+        </div></div>
+      </div>
+
+      <div data-phase="lot1" class="roadmap-card avoid-break rounded-2xl border border-slate-200 bg-slate-50/60 p-5 sm:p-6">
+        <button class="w-full flex flex-wrap items-center justify-between gap-3 text-left" onclick="toggleAcc(this)">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-lg bg-navy text-white text-[11px] font-extrabold uppercase mono">Semaines 3 à 5</span>
+            <h3 class="h-card font-extrabold text-navy">Lot 1 (Livraison 1/3) : Chaîne Commerciale & Facturation</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold text-blue-800 bg-blue-100 px-3 py-1 rounded-full">Mise en service Commerciale</span>
+            <svg class="acc-ico w-4 h-4 text-slate-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </button>
+        <div class="acc-body mt-4"><div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">Livraison module par module de tout le cycle client : création des comptes, sites, projets, devis multi-tarifs, suivi des bons de commande avec alertes de seuils, attachements mensuels signés et facturation.</p>
+          <div class="grid sm:grid-cols-3 gap-2.5 text-xs font-medium text-slate-700">
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 03 :</strong> Clients, Sites & Projets</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 04 :</strong> Devis & Révisions</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 05 :</strong> BC Clients & Alertes</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 06 :</strong> Attachements & Scans</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 07 :</strong> Factures & Créances</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 21 :</strong> GED Documentaire</div>
+          </div>
+        </div></div>
+      </div>
+
+      <div data-phase="lot2" class="roadmap-card avoid-break rounded-2xl border border-slate-200 bg-slate-50/60 p-5 sm:p-6">
+        <button class="w-full flex flex-wrap items-center justify-between gap-3 text-left" onclick="toggleAcc(this)">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-lg bg-navy text-white text-[11px] font-extrabold uppercase mono">Semaines 6 à 8</span>
+            <h3 class="h-card font-extrabold text-navy">Lot 2 (Livraison 2/3) : Flotte, Exploitation, Achats & Stock</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold text-blue-800 bg-blue-100 px-3 py-1 rounded-full">Opérations Terrain & Magasin</span>
+            <svg class="acc-ico w-4 h-4 text-slate-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </button>
+        <div class="acc-body mt-4"><div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">Déploiement des modules opérationnels : gestion du parc auto, affectations Multi-BC en pourcentage, planning quotidien des rotations, suivi carburant, maintenance et stock de pièces valorisé au CMUP.</p>
+          <div class="grid sm:grid-cols-3 gap-2.5 text-xs font-medium text-slate-700">
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 08 & 09 :</strong> Fournisseurs & Achats</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 10 :</strong> Parc Auto & Multi-BC (%)</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 11 :</strong> Planning & Rotations</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 13 :</strong> Stock Pièces (CMUP)</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 16 :</strong> Maintenance Flotte</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 17 :</strong> Carburant & Anomalies</div>
+          </div>
+        </div></div>
+      </div>
+
+      <div data-phase="lot3" class="roadmap-card avoid-break rounded-2xl border border-slate-200 bg-slate-50/60 p-5 sm:p-6">
+        <button class="w-full flex flex-wrap items-center justify-between gap-3 text-left" onclick="toggleAcc(this)">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-lg bg-navy text-white text-[11px] font-extrabold uppercase mono">Semaines 9 à 11/12</span>
+            <h3 class="h-card font-extrabold text-navy">Lot 3 (Livraison 3/3) : RH Chauffeurs, Paie, Trésorerie & Pilotage</h3>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] font-bold text-blue-800 bg-blue-100 px-3 py-1 rounded-full">Mise en Production Finale</span>
+            <svg class="acc-ico w-4 h-4 text-slate-500 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+          </div>
+        </button>
+        <div class="acc-body mt-4"><div>
+          <p class="text-xs sm:text-sm text-slate-600 mb-4">Finalisation complète : dossiers chauffeurs, calcul des salaires et ventilation sur les BC, gestion des frais généraux, trésorerie et ordres de virement PDF, moteur de rentabilité analytique et tableaux de bord Direction.</p>
+          <div class="grid sm:grid-cols-3 gap-2.5 text-xs font-medium text-slate-700">
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 14 & 15 :</strong> Chauffeurs & Paie</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 12 :</strong> Dépenses & Frais Généraux</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 18 :</strong> Trésorerie & Virements</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 19 :</strong> Rentabilité Analytique</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 20 :</strong> Tableaux de Bord</div>
+            <div class="p-2.5 rounded-xl bg-white border border-slate-200"><strong>Mod. 22 :</strong> Exports & Formation</div>
+          </div>
+        </div></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============ SECTION 3 : EXPLORATEUR 22 MODULES ============ -->
+  <section id="modules" class="surface rounded-3xl p-6 sm:p-10 mb-8 scroll-mt-24 reveal">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-exec text-navy-mid">03 • Couverture Fonctionnelle Intégrale</span>
+        <h2 class="h-section font-extrabold text-navy mt-1">Les 22 Modules Inclus dans Votre ERP</h2>
+      </div>
+      <div class="relative w-full sm:w-64 no-print">
+        <input type="text" id="moduleSearch" oninput="applyModuleFilters()" placeholder="Rechercher un module..." class="w-full pl-9 pr-4 py-2.5 rounded-xl border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-navy-mid focus:ring-4 focus:ring-navy-mid/10 transition">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+      </div>
+    </div>
+
+    <!-- Lot filter -->
+    <div class="no-print flex flex-wrap gap-2 mb-5">
+      <button class="chip active" data-lot="Tous" onclick="filterModules('Tous',this)">Tous (22)</button>
+      <button class="chip socle" data-lot="Socle" onclick="filterModules('Socle',this)">Socle</button>
+      <button class="chip lot1" data-lot="Lot 1" onclick="filterModules('Lot 1',this)">Lot 1 : Commercial</button>
+      <button class="chip lot2" data-lot="Lot 2" onclick="filterModules('Lot 2',this)">Lot 2 : Flotte & Stock</button>
+      <button class="chip lot3" data-lot="Lot 3" onclick="filterModules('Lot 3',this)">Lot 3 : RH & Finance</button>
+    </div>
+
+    <div id="modulesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    <div id="modulesEmpty" class="hidden text-center text-sm text-slate-500 py-10">Aucun module ne correspond à votre recherche.</div>
+    <p class="no-print text-[11px] text-slate-400 mt-4 text-center">Cliquez sur un module pour afficher son périmètre fonctionnel complet, ses entrées et ses sorties automatisées.</p>
+  </section>
+
+  <!-- ============ SECTION 4 : DEVIS ============ -->
+  <section id="devis" class="page-break surface rounded-3xl p-6 sm:p-10 mb-8 scroll-mt-24 reveal">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <span class="text-[11px] font-extrabold uppercase tracking-exec text-navy-mid">04 • Proposition Financière</span>
+        <h2 class="h-section font-extrabold text-navy mt-1">Devis Forfaitaire & Échéancier de Paiement</h2>
+      </div>
+      <span class="px-3.5 py-1.5 rounded-full bg-gold-tint border border-amber-200 text-gold text-xs font-bold self-start">Tarif Partenaire Lancement • Valable 30 jours</span>
+    </div>
+
+    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6 max-w-4xl">
+      Afin d'accompagner <strong>EARTH WHEELS MOROCCO SOLUTIONS</strong> dans sa transformation digitale et bâtir un partenariat durable, <strong>Morokore</strong> propose un forfait global exceptionnel couvrant l'intégralité des 22 modules, avec une mobilisation totale pour livrer <strong>le plus brièvement possible (sous 2 à 3 mois)</strong> :
+    </p>
+
+    <!-- Segmented toggle -->
+    <div class="no-print inline-flex items-center gap-1 p-1 rounded-xl bg-slate-100 border border-slate-200 mb-6">
+      <button class="seg-btn active" data-view="lot" onclick="switchFin('lot',this)">Vue par Lot</button>
+      <button class="seg-btn" data-view="echeance" onclick="switchFin('echeance',this)">Échéance 40% / 30% / 30%</button>
+    </div>
+
+    <!-- PANEL : LOTS -->
+    <div class="fin-panel active" data-panel="lot">
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 mb-6">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-navy text-white text-[11px] uppercase tracking-exec">
+              <th class="py-4 px-5 font-bold">Phase / Lot de Livraison</th>
+              <th class="py-4 px-5 font-bold">Livrables Clés</th>
+              <th class="py-4 px-5 font-bold text-center">Planning cible</th>
+              <th class="py-4 px-5 font-bold text-center">Part</th>
+              <th class="py-4 px-5 font-bold text-right">Montant HT</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-xs sm:text-sm">
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-4 px-5 font-extrabold text-navy align-top">
+                Démarrage & Lot 1
+                <span class="block text-[11px] font-medium text-emerald-600 mt-0.5">Conception + Livraison 1/3</span>
+              </td>
+              <td class="py-4 px-5 text-slate-600">Conception, Architecture DB, Paramétrage, Sécurité/Audit, Clients/Projets, Devis, Bons de Commande, Attachements, Facturation, Encaissements & GED.</td>
+              <td class="py-4 px-5 text-center font-semibold text-slate-700 align-top whitespace-nowrap mono">Sem. 1 à 5</td>
+              <td class="py-4 px-5 text-center font-bold text-slate-700 align-top mono">40%</td>
+              <td class="py-4 px-5 text-right font-extrabold text-navy align-top whitespace-nowrap mono">14 000 DH</td>
+            </tr>
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-4 px-5 font-extrabold text-navy align-top">
+                Lot 2 — Flotte & Stock
+                <span class="block text-[11px] font-medium text-blue-600 mt-0.5">Livraison 2/3</span>
+              </td>
+              <td class="py-4 px-5 text-slate-600">Parc Automobile, Affectations Multi-BC (%), Planning & Rotations, Carburant (L/100km), Maintenance, Fournisseurs, Achats & Stock Pièces (CMUP).</td>
+              <td class="py-4 px-5 text-center font-semibold text-slate-700 align-top whitespace-nowrap mono">Sem. 6 à 8</td>
+              <td class="py-4 px-5 text-center font-bold text-slate-700 align-top mono">30%</td>
+              <td class="py-4 px-5 text-right font-extrabold text-navy align-top whitespace-nowrap mono">10 500 DH</td>
+            </tr>
+            <tr class="hover:bg-slate-50 transition">
+              <td class="py-4 px-5 font-extrabold text-navy align-top">
+                Lot 3 — RH, Paie & Finance
+                <span class="block text-[11px] font-medium text-blue-600 mt-0.5">Livraison 3/3 (Finale)</span>
+              </td>
+              <td class="py-4 px-5 text-slate-600">Dossiers Chauffeurs, Calcul Paie & Ventilation salariale, Dépenses & Frais Généraux, Trésorerie & Virements PDF, Rentabilité, Tableaux de bord & Exports.</td>
+              <td class="py-4 px-5 text-center font-semibold text-slate-700 align-top whitespace-nowrap mono">Sem. 9 à 11/12</td>
+              <td class="py-4 px-5 text-center font-bold text-slate-700 align-top mono">30%</td>
+              <td class="py-4 px-5 text-right font-extrabold text-navy align-top whitespace-nowrap mono">10 500 DH</td>
+            </tr>
+          </tbody>
+          <tfoot class="bg-slate-50 border-t-2 border-navy">
+            <tr>
+              <td colspan="3" class="py-4 px-5 font-extrabold text-navy text-sm sm:text-base">TOTAL FORFAITAIRE (22 MODULES • LIVRAISON 2 À 3 MOIS • FORMATION INCLUSE)</td>
+              <td class="py-4 px-5 text-center font-extrabold text-navy mono">100%</td>
+              <td class="py-4 px-5 text-right font-extrabold text-xl sm:text-2xl text-navy whitespace-nowrap mono">35 000 DH HT</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+    <!-- PANEL : ECHEANCE -->
+    <div class="fin-panel" data-panel="echeance">
+      <h3 class="font-extrabold text-navy text-base mb-3">Modalités de règlement (Accompagnant chaque livraison) :</h3>
+      <div class="grid sm:grid-cols-3 gap-4 mb-6">
+        <div class="p-5 rounded-2xl border-2 border-navy-mid/25 bg-blue-50/40 relative avoid-break">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-navy-mid text-white text-[11px] font-bold mb-2 mono">Étape 1 • 40%</span>
+          <div class="text-xl font-extrabold text-navy mono">14 000 DH HT</div>
+          <div class="text-xs font-bold text-slate-700 mt-1">À la commande / Démarrage</div>
+          <p class="text-xs text-slate-500 mt-1.5">Lancement immédiat de la phase de conception (Sem. 1-2) et du Lot 1.</p>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 avoid-break">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-navy text-white text-[11px] font-bold mb-2 mono">Étape 2 • 30%</span>
+          <div class="text-xl font-extrabold text-navy mono">10 500 DH HT</div>
+          <div class="text-xs font-bold text-slate-700 mt-1">À la livraison du Lot 1 (1/3)</div>
+          <p class="text-xs text-slate-500 mt-1.5">Validation du périmètre commercial et démarrage du Lot 2.</p>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/50 avoid-break">
+          <span class="inline-block px-2.5 py-0.5 rounded-md bg-navy text-white text-[11px] font-bold mb-2 mono">Étape 3 • 30%</span>
+          <div class="text-xl font-extrabold text-navy mono">10 500 DH HT</div>
+          <div class="text-xs font-bold text-slate-700 mt-1">À la livraison finale Lot 3 (3/3)</div>
+          <p class="text-xs text-slate-500 mt-1.5">Mise en production intégrale des 22 modules et formation des équipes.</p>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-5 mb-6">
+        <div class="text-[11px] font-bold uppercase tracking-exec text-slate-400 mb-3">Répartition visuelle du règlement</div>
+        <div class="flex h-9 rounded-xl overflow-hidden border border-slate-200">
+          <div class="flex items-center justify-center text-[11px] font-extrabold text-white bg-gradient-to-r from-navy-mid to-blue-600 mono" style="width:40%">40%</div>
+          <div class="flex items-center justify-center text-[11px] font-extrabold text-white bg-gradient-to-r from-navy to-navy-soft mono" style="width:30%">30%</div>
+          <div class="flex items-center justify-center text-[11px] font-extrabold text-white bg-gradient-to-r from-teal-700 to-emerald-600 mono" style="width:30%">30%</div>
+        </div>
+        <div class="flex justify-between text-[10px] text-slate-400 mt-2 mono">
+          <span>14 000 DH</span><span>10 500 DH</span><span>10 500 DH</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Derived metrics -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-8">
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div class="text-[10px] font-bold uppercase tracking-exec text-slate-400">Total HT</div>
+        <div class="text-lg font-extrabold text-navy mono">35 000 <span class="text-[11px] text-slate-500">DH</span></div>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div class="text-[10px] font-bold uppercase tracking-exec text-slate-400">Modules livrés</div>
+        <div class="text-lg font-extrabold text-navy mono">22</div>
+      </div>
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4">
+        <div class="text-[10px] font-bold uppercase tracking-exec text-slate-400">Coût moyen / module</div>
+        <div class="text-lg font-extrabold text-navy mono">≈ 1 591 <span class="text-[11px] text-slate-500">DH</span></div>
+      </div>
+      <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-4">
+        <div class="text-[10px] font-bold uppercase tracking-exec text-emerald-700">Garantie incluse</div>
+        <div class="text-lg font-extrabold text-emerald-700 mono">2 mois</div>
+      </div>
+    </div>
+
+    <!-- Included vs optional -->
+    <div class="grid md:grid-cols-2 gap-6 pt-6 border-t border-slate-200 text-xs sm:text-sm">
+      <div class="space-y-3">
+        <h4 class="font-extrabold text-navy text-base">Engagements & Services Inclus par Morokore :</h4>
+        <ul class="space-y-2.5 text-slate-600">
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+            <span><strong>Accélération & Priorité :</strong> Mobilisation complète de notre équipe pour livrer l'ensemble des modules le plus rapidement possible (objectif 2 à 3 mois maximum).</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+            <span><strong>Accès Pré-production dès la Semaine 2 :</strong> Suivez l'avancement en temps réel et testez chaque module livré au fur et à mesure.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+            <span><strong>Importation de vos données :</strong> Reprise de vos référentiels existants (Clients, Véhicules, Chauffeurs, Stock initial) via fichiers Excel.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">✓</span>
+            <span><strong>Formation & Garantie 2 mois :</strong> Prise en main complète de vos utilisateurs et support correctif offert pendant 60 jours.</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-3">
+        <h4 class="font-extrabold text-navy text-base">Précisions Techniques & Options :</h4>
+        <ul class="space-y-2 text-slate-600 text-xs leading-relaxed">
+          <li>• <strong>Hébergement & Nom de domaine :</strong> À la charge du client (serveur VPS Maroc ou Cloud recommandé, configuré gratuitement par Morokore).</li>
+          <li>• <strong>Calcul Salarial (Mod. 15) :</strong> Calcule les rémunérations, primes, heures/trajets supplémentaires et impute automatiquement les coûts salariaux par véhicule et BC.</li>
+          <li>• <strong>Évolutions futures (Mod. 19.5 & 22) :</strong> Architecture prête pour l'intégration future d'OCR WhatsApp et d'API externes (GPS, cartes carburant) sur devis complémentaire.</li>
+          <li>• <strong>Contrat de Maintenance & Évolution (Optionnel) :</strong> Après la période de garantie de 2 mois, forfait mensuel de <strong class="mono">1 500 DH HT / mois</strong> (supervision, backups, assistance prioritaire).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SECTION 5 : SIGNATURE ============ -->
+  <section id="signature" class="page-break surface rounded-3xl p-6 sm:p-10 mb-8 scroll-mt-24 reveal">
+    <div class="mb-6">
+      <span class="text-[11px] font-extrabold uppercase tracking-exec text-emerald-700">05 • Validation & Lancement</span>
+      <h2 class="h-section font-extrabold text-navy mt-1">Bon pour Accord</h2>
+      <p class="text-xs sm:text-sm text-slate-500 mt-1">La signature de la présente proposition déclenche immédiatement la Semaine 1 (Atelier de conception & mise en place).</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-6">
+      <div class="p-6 rounded-2xl border border-slate-200 bg-slate-50/50 flex flex-col justify-between min-h-[190px] avoid-break">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-exec text-slate-400">Pour le Prestataire</div>
+          <div class="text-lg font-extrabold text-navy mt-1">MOROKORE</div>
+          <div class="text-xs text-slate-500">Direction Technique & Développement ERP</div>
+        </div>
+        <div class="pt-4 border-t border-dashed border-slate-300 text-xs text-slate-400">Signature et Cachet Morokore</div>
+      </div>
+
+      <div class="p-6 rounded-2xl border-2 border-navy-mid/25 bg-blue-50/20 flex flex-col justify-between min-h-[190px] avoid-break">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-exec text-navy-mid">Bon pour accord — Le Client</div>
+          <div class="text-lg font-extrabold text-navy mt-1">EARTH WHEELS MOROCCO SOLUTIONS</div>
+          <div class="text-xs text-slate-500">Direction Générale</div>
+        </div>
+        <!-- Live signature preview -->
+        <div class="pt-4 border-t border-dashed border-slate-300">
+          <div class="text-[11px] text-slate-500 mb-1">Précédé de la mention « Bon pour accord »</div>
+          <div class="font-extrabold text-navy text-base leading-tight">
+            <span id="sigName" class="text-slate-400">Nom & Prénom</span>
+          </div>
+          <div class="text-xs text-slate-600" id="sigTitle">Fonction</div>
+          <div class="text-[11px] text-slate-400 mono mt-0.5" id="sigDate">Date</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sign-off inputs (screen only) -->
+    <div class="no-print mt-6 rounded-2xl border border-navy-mid/25 bg-gradient-to-b from-blue-50/60 to-white p-5">
+      <div class="flex items-center gap-2 mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-xs font-bold text-navy uppercase tracking-exec">Signature électronique de validation</span>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-3 mb-4">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Nom & Prénom</label>
+          <input id="inName" type="text" class="sig-input" placeholder="Ex : Youssef El Amrani" oninput="updateSig()">
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Fonction</label>
+          <input id="inTitle" type="text" class="sig-input" placeholder="Ex : Directeur Général" oninput="updateSig()">
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Date</label>
+          <input id="inDate" type="date" class="sig-input mono" oninput="updateSig()">
+        </div>
+      </div>
+      <button onclick="window.print()" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold transition shadow-sm cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+        Exporter / Imprimer en PDF
+      </button>
+    </div>
+  </section>
+
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-8 pb-6 text-center sm:text-left flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+  <div class="flex items-center gap-2">
+    <span class="w-5 h-5 rounded-md bg-navy text-white font-extrabold flex items-center justify-center text-[10px]">M</span>
+    <span>© 2026 <strong>Morokore</strong> — Proposition confidentielle établie pour <strong>EARTH WHEELS MOROCCO SOLUTIONS</strong>.</span>
+  </div>
+  <div>Architecture Web & Mobile Responsive • Maroc</div>
+</footer>
+
+<!-- ============ DRAWER : MODULE DETAIL ============ -->
+<div id="drawer" aria-hidden="true">
+  <div id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <div id="drawerPanel" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <div class="brand-gradient text-white p-6 relative overflow-hidden shrink-0">
+      <div class="relative z-10 flex items-start justify-between gap-4">
+        <div>
+          <div id="dNum" class="inline-block px-2.5 py-0.5 rounded-md bg-white/15 border border-white/25 text-[11px] font-bold mono">Mod. —</div>
+          <h3 id="dTitle" class="text-lg sm:text-xl font-extrabold mt-2 leading-snug">—</h3>
+          <div id="dLot" class="text-[11px] font-bold text-blue-200 mt-1">—</div>
+        </div>
+        <button onclick="closeDrawer()" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 flex items-center justify-center transition shrink-0 cursor-pointer" aria-label="Fermer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="p-6 overflow-y-auto grow space-y-6">
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-exec text-slate-400 mb-2">Périmètre fonctionnel</div>
+        <p id="dDesc" class="text-sm text-slate-600 leading-relaxed">—</p>
+      </div>
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-exec text-slate-400 mb-2">Entrées clés</div>
+        <div id="dInputs" class="flex flex-wrap gap-2"></div>
+      </div>
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-exec text-slate-400 mb-2">Sorties automatisées</div>
+        <div id="dOutputs" class="flex flex-wrap gap-2"></div>
+      </div>
+    </div>
+    <div class="p-4 border-t border-slate-200 bg-slate-50 shrink-0 flex items-center justify-between">
+      <span class="text-[11px] text-slate-500">Offre <span class="mono font-bold text-navy">MRK-EW-2026-01</span></span>
+      <button onclick="closeDrawer()" class="px-4 py-2 rounded-lg bg-navy hover:bg-navy-deep text-white text-xs font-bold transition cursor-pointer">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MOBILE ACTION BAR ============ -->
+<nav id="mobileBar" class="no-print flex items-stretch gap-1">
+  <a href="#roadmap"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg><span>Plan 2-3 Mois</span></a>
+  <a href="#modules"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg><span>22 Modules</span></a>
+  <a href="#devis" class="hot"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Devis 35k DH</span></a>
+  <button onclick="window.print()"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg><span>PDF</span></button>
+</nav>
+
+<!-- ===================== SCRIPT ===================== -->
+<script>
+/* ===================== DATA ===================== */
+const flowSteps = [
+  {
+    n:'1', icon:'🚚', title:'Terrain / Rotations',
+    short:'Saisie mobile des rotations, pleins carburant et incidents.',
+    detail:'Chaque rotation, plein carburant ou incident saisi sur le terrain (smartphone/tablette) alimente instantanément le cumul mensuel du client concerné — sans double saisie.',
+    impact:'Zéro double saisie : la donnée terrain devient directement exploitable.'
+  },
+  {
+    n:'2', icon:'📝', title:'Attachement Signé',
+    short:'Cumul mensuel → PDF + scan signé archivé.',
+    detail:'Le cumul des prestations du mois est généré en PDF, imprimé, signé par le client puis archivé (scan) dans la GED — constituant la base opposable de la facturation.',
+    impact:'Base de facturation opposable, historique et versions conservés.'
+  },
+  {
+    n:'3', icon:'🧾', title:'Facturation',
+    short:'Facture générée depuis l\'attachement validé.',
+    detail:'La facture est générée directement depuis l\'attachement signé. Le système distingue strictement Consommé / Facturé / Encaissé, avec suivi des paiements partiels et balance âgée des créances.',
+    impact:'Consommé ≠ Facturé ≠ Encaissé — pilotage fin du recouvrement.'
+  },
+  {
+    n:'4', icon:'⚖️', title:'Ventilation Multi-BC 60/40%',
+    short:'Répartition auto des coûts selon l\'affectation datée.',
+    detail:'Un plein, un entretien ou une pièce imputés à un véhicule sont répartis automatiquement entre ses bons de commande selon son affectation active à la date exacte de l\'opération — par exemple 60% BC-A / 40% BC-B.',
+    impact:'Exemple : un coût de véhicule affecté 60% BC-A / 40% BC-B est ventilé automatiquement.',
+    split:true
+  },
+  {
+    n:'5', icon:'📈', title:'Rentabilité Net',
+    short:'Marge nette temps réel par BC, véhicule, client.',
+    detail:'Revenus et coûts imputés convergent vers un moteur de rentabilité analytique qui recalcule en temps réel la marge nette par Bon de Commande, par Véhicule, par Client et Global.',
+    impact:'Marge nette temps réel — décision pilotée par la donnée.'
+  }
+];
+
+const modulesData = [
+  { num:"01", title:"Paramétrage Général", lot:"Socle",
+    desc:"Identité société (ICE, IF, RC, CNSS), TVA paramétrable et numérotation chronologique.",
+    inputs:["Identité société (ICE, IF, RC, CNSS)","Taux de TVA paramétrable","Règles de numérotation"],
+    outputs:["Référentiel société centralisé","Numérotation chronologique automatique"] },
+  { num:"02", title:"Utilisateurs & Sécurité", lot:"Socle",
+    desc:"Profils personnalisables, permissions granulaires et journal d'audit complet (avant/après).",
+    inputs:["Profils utilisateurs","Permissions granulaires","Actions utilisateurs"],
+    outputs:["Contrôle d'accès par profil","Journal d'audit complet (avant / après)"] },
+  { num:"03", title:"Gestion Commerciale", lot:"Lot 1",
+    desc:"Fiches clients, interlocuteurs multiples, sites d'exploitation et projets dédiés.",
+    inputs:["Fiches clients","Interlocuteurs multiples","Sites d'exploitation & projets"],
+    outputs:["Arborescence Clients / Sites / Projets","Fiches contactes structurées"] },
+  { num:"04", title:"Gestion des Devis", lot:"Lot 1",
+    desc:"8 modes de tarification (forfait, trajet, km...), remises, révisions versionnées et PDF.",
+    inputs:["8 modes de tarification (forfait, trajet, km…)","Remises","Révisions"],
+    outputs:["Devis PDF","Versions de devis historisées"] },
+  { num:"05", title:"Bons de Commande Clients", lot:"Lot 1",
+    desc:"Suivi consommation vs facturation, alertes de plafonds (50/70/80/95%) et renouvellement.",
+    inputs:["Bons de commande clients","Plafonds de consommation"],
+    outputs:["Suivi Consommé vs Facturé","Alertes automatiques 50 / 70 / 80 / 95%"] },
+  { num:"06", title:"Attachements & Prestations", lot:"Lot 1",
+    desc:"Cumuls mensuels, génération PDF, archivage des scans signés et passage en facturation.",
+    inputs:["Cumuls mensuels des prestations","Scans signés"],
+    outputs:["Attachement PDF","Archivage du scan signé","Passage en facturation"] },
+  { num:"07", title:"Facturation & Encaissements", lot:"Lot 1",
+    desc:"Factures, accusés de réception, paiements partiels/multi-factures et balance âgée créances.",
+    inputs:["Factures","Accusés de réception","Paiements partiels / multi-factures"],
+    outputs:["Balance âgée des créances","Statut d'encaissement par facture"] },
+  { num:"08", title:"Fournisseurs & Sous-traitants", lot:"Lot 2",
+    desc:"Annuaire qualifié par spécialité, création provisoire rapide et suivi des soldes.",
+    inputs:["Fournisseurs & sous-traitants","Spécialités","Création provisoire"],
+    outputs:["Annuaire qualifié","Suivi des soldes fournisseurs"] },
+  { num:"09", title:"Achats & Commandes", lot:"Lot 2",
+    desc:"Cycle complet demande → BC → réceptions partielles successives → facture fournisseur.",
+    inputs:["Demandes d'achat","Bons de commande fournisseurs","Réceptions partielles"],
+    outputs:["Cycle demande → BC → réception → facture","Suivi des réceptions successives"] },
+  { num:"10", title:"Parc Automobile", lot:"Lot 2",
+    desc:"Véhicules propres, loués et sous-traités, affectations Multi-BC (%) et alertes documents.",
+    inputs:["Véhicules propres / loués / sous-traités","Affectations Multi-BC (%)","Documents véhicules"],
+    outputs:["Planning de la flotte","Alertes documents","Répartition Multi-BC en %"] },
+  { num:"11", title:"Exploitation Transport", lot:"Lot 2",
+    desc:"Planning quotidien/mensuel, rotations prévues/supplémentaires et gestion des remplacements.",
+    inputs:["Rotations prévues / supplémentaires","Remplacements véhicules"],
+    outputs:["Planning quotidien et mensuel","Suivi des remplacements"] },
+  { num:"12", title:"Dépenses & Imputation", lot:"Lot 3",
+    desc:"Ventilation automatique des coûts directs par BC selon l'affectation datée + frais généraux.",
+    inputs:["Coûts directs","Frais généraux","Affectation du véhicule à la date"],
+    outputs:["Ventilation automatique par BC","Imputation selon affectation datée"] },
+  { num:"13", title:"Stock Pièces de Rechange", lot:"Lot 2",
+    desc:"Valorisation automatique au CMUP, sorties liées aux véhicules, seuils mini et inventaires.",
+    inputs:["Entrées / sorties magasin","Seuils mini","Inventaires"],
+    outputs:["Valorisation CMUP automatique","Déstockage lié au véhicule","Alertes de seuil"] },
+  { num:"14", title:"RH & Chauffeurs", lot:"Lot 3",
+    desc:"Dossiers complets, historique des changements de véhicules, absences et alertes permis/CNIE.",
+    inputs:["Dossiers chauffeurs","Absences","Permis / CNIE"],
+    outputs:["Historique des véhicules conduits","Alertes documents (permis / CNIE)"] },
+  { num:"15", title:"Salaires & Paie", lot:"Lot 3",
+    desc:"Calcul mensuel (base, heures/trajets sup, primes, charges) et répartition salariale par BC.",
+    inputs:["Salaire de base","Heures / trajets supplémentaires","Primes & charges"],
+    outputs:["Calcul mensuel de la paie","Répartition salariale par BC / véhicule"] },
+  { num:"16", title:"Maintenance Automobile", lot:"Lot 2",
+    desc:"Carnet d'entretien, alertes préventives (km/date) et déstockage automatique des pièces.",
+    inputs:["Carnet d'entretien","Échéances km / date"],
+    outputs:["Alertes préventives","Déstockage automatique des pièces"] },
+  { num:"17", title:"Consommation Carburant", lot:"Lot 2",
+    desc:"Suivi L/100km, gestion des chauffeurs successifs et détection d'anomalies kilométriques.",
+    inputs:["Pleins carburant","Kilométrages","Chauffeurs successifs"],
+    outputs:["Suivi L/100 km","Détection d'anomalies kilométriques"] },
+  { num:"18", title:"Trésorerie & Règlements", lot:"Lot 3",
+    desc:"Échéancier fournisseurs, génération d'ordres de virement PDF et trésorerie prévisionnelle.",
+    inputs:["Échéancier fournisseurs","Règlements"],
+    outputs:["Ordres de virement PDF","Trésorerie prévisionnelle"] },
+  { num:"19", title:"Calcul de Rentabilité", lot:"Lot 3",
+    desc:"Marge nette en temps réel par Bon de Commande, par Véhicule, par Client et Global.",
+    inputs:["Coûts imputés","Revenus par BC"],
+    outputs:["Marge nette par BC","Marge par véhicule","Marge par client & globale"] },
+  { num:"20", title:"Tableaux de Bord Direction", lot:"Lot 3",
+    desc:"KPIs commerciaux, financiers, flotte, stock et centre d'alertes critiques en temps réel.",
+    inputs:["Indicateurs commerciaux, financiers, flotte, stock"],
+    outputs:["Dashboards Direction","Centre d'alertes critiques temps réel"] },
+  { num:"21", title:"Gestion Documentaire (GED)", lot:"Lot 1",
+    desc:"Archivage centralisé PDF/images rattaché à chaque fiche avec prévisualisation et versions.",
+    inputs:["Documents PDF / images"],
+    outputs:["Archivage centralisé par fiche","Prévisualisation & versionnage"] },
+  { num:"22", title:"Exports & Intégrations", lot:"Lot 3",
+    desc:"Exports comptables structurés et architecture prête pour connexions externes.",
+    inputs:["Données comptables & opérationnelles"],
+    outputs:["Exports comptables structurés","Architecture d'intégration externe (API)"] }
+];
+
+const lotStyle = {
+  'Socle': { badge:'bg-emerald-100 text-emerald-800', bar:'#059669' },
+  'Lot 1': { badge:'bg-blue-100 text-blue-800',       bar:'#1E3A8A' },
+  'Lot 2': { badge:'bg-indigo-100 text-indigo-800',   bar:'#3730a3' },
+  'Lot 3': { badge:'bg-teal-100 text-teal-800',       bar:'#0f766e' }
+};
+
+/* ===================== VALUE FLOW ===================== */
+function renderFlow(){
+  document.getElementById('flowGrid').innerHTML = flowSteps.map((s,i)=>`
+    <button class="flow-step ${i===0?'active':''}" data-step="${i}" onclick="selectFlow(${i})">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="flow-num mono">${s.n}</span>
+        <span class="text-lg">${s.icon}</span>
+      </div>
+      <div class="font-bold text-navy text-xs leading-snug">${s.title}</div>
+      <p class="text-[11px] text-slate-500 leading-snug mt-1">${s.short}</p>
+      <span class="flow-arrow">➜</span>
+    </button>`).join('');
+  selectFlow(0);
+}
+
+function selectFlow(i){
+  document.querySelectorAll('.flow-step').forEach(el=>el.classList.remove('active'));
+  const btn = document.querySelector(`.flow-step[data-step="${i}"]`);
+  if(btn) btn.classList.add('active');
+
+  const s = flowSteps[i];
+  const split = s.split ? `
+    <div class="mt-3">
+      <div class="flex h-7 rounded-lg overflow-hidden border border-slate-200">
+        <div class="flex items-center justify-center text-[10px] font-extrabold text-white bg-gradient-to-r from-navy-mid to-blue-600 mono" style="width:60%">60% BC-A</div>
+        <div class="flex items-center justify-center text-[10px] font-extrabold text-white bg-gradient-to-r from-gold to-gold-soft mono" style="width:40%">40% BC-B</div>
+      </div>
+    </div>` : '';
+
+  document.getElementById('flowDetail').innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-start gap-4">
+      <div class="w-12 h-12 rounded-xl brand-gradient text-white grid place-items-center text-xl shrink-0">${s.icon}</div>
+      <div class="grow">
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="text-[10px] font-bold uppercase tracking-exec text-slate-400 mono">Étape ${s.n}/5</span>
+          <h4 class="font-extrabold text-navy text-base">${s.title}</h4>
+        </div>
+        <p class="text-sm text-slate-600 leading-relaxed">${s.detail}</p>
+        ${split}
+        <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> ${s.impact}
+        </div>
+      </div>
+    </div>`;
+}
+
+/* ===================== ROADMAP ===================== */
+function filterRoadmap(phase, btn){
+  document.querySelectorAll('#roadmapTabs .chip').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.querySelectorAll('#roadmapCards .roadmap-card').forEach(card=>{
+    card.style.display = (phase==='all' || card.dataset.phase===phase) ? '' : 'none';
+  });
+  document.querySelectorAll('.gantt-row').forEach(row=>{
+    row.classList.toggle('dim', !(phase==='all' || row.dataset.phase===phase));
+  });
+}
+
+function toggleAcc(btn){
+  const body = btn.nextElementSibling;
+  const ico  = btn.querySelector('.acc-ico');
+  const closed = body.classList.toggle('closed');
+  if(ico) ico.style.transform = closed ? 'rotate(-90deg)' : 'rotate(0deg)';
+}
+
+/* ===================== MODULES ===================== */
+let activeLot = 'Tous';
+
+function renderModules(list){
+  const grid = document.getElementById('modulesGrid');
+  const empty = document.getElementById('modulesEmpty');
+  if(!list.length){ grid.innerHTML=''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  grid.innerHTML = list.map((m,i)=>{
+    const st = lotStyle[m.lot] || lotStyle['Socle'];
+    const idx = modulesData.indexOf(m);
+    return `
+    <button onclick="openDrawer(${idx})" class="text-left p-4 rounded-2xl border border-slate-200 bg-slate-50/40 hover:bg-white hover:shadow-md hover:border-navy-mid/40 transition card-raise flex flex-col justify-between">
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-[11px] font-extrabold text-navy bg-white border border-slate-200 px-2.5 py-0.5 rounded-md mono">Mod. ${m.num}</span>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${st.badge}">${m.lot}</span>
+        </div>
+        <h3 class="font-bold text-navy text-sm mb-1">${m.title}</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">${m.desc}</p>
+      </div>
+      <span class="mt-3 text-[11px] font-bold text-navy-mid inline-flex items-center gap-1">Voir le détail
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4" d="M9 5l7 7-7 7"/></svg>
+      </span>
+    </button>`;
+  }).join('');
+}
+
+function filterModules(lot, btn){
+  activeLot = lot;
+  document.querySelectorAll('#modules .chip').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  applyModuleFilters();
+}
+
+function applyModuleFilters(){
+  const q = (document.getElementById('moduleSearch').value || '').toLowerCase().trim();
+  let list = modulesData.filter(m => activeLot==='Tous' || m.lot===activeLot);
+  if(q){
+    list = list.filter(m =>
+      m.title.toLowerCase().includes(q) ||
+      m.desc.toLowerCase().includes(q) ||
+      m.num.includes(q) ||
+      m.lot.toLowerCase().includes(q) ||
+      m.inputs.join(' ').toLowerCase().includes(q) ||
+      m.outputs.join(' ').toLowerCase().includes(q));
+  }
+  renderModules(list);
+}
+
+/* ===================== DRAWER ===================== */
+function openDrawer(idx){
+  const m = modulesData[idx];
+  const st = lotStyle[m.lot] || lotStyle['Socle'];
+  document.getElementById('dNum').textContent = 'Mod. ' + m.num;
+  document.getElementById('dTitle').textContent = m.title;
+  document.getElementById('dLot').innerHTML = `<span class="px-2.5 py-0.5 rounded-full ${st.badge}">${m.lot}</span>`;
+  document.getElementById('dDesc').textContent = m.desc;
+  document.getElementById('dInputs').innerHTML  = m.inputs.map(t=>`<span class="px-3 py-1.5 rounded-lg bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">${t}</span>`).join('');
+  document.getElementById('dOutputs').innerHTML = m.outputs.map(t=>`<span class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-xs font-semibold text-emerald-800">↳ ${t}</span>`).join('');
+  const d = document.getElementById('drawer');
+  d.classList.add('open'); d.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+}
+function closeDrawer(){
+  const d = document.getElementById('drawer');
+  d.classList.remove('open'); d.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeDrawer(); });
+
+/* ===================== FINANCE TOGGLE ===================== */
+function switchFin(view, btn){
+  document.querySelectorAll('.seg-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  document.querySelectorAll('.fin-panel').forEach(p=>{
+    p.classList.toggle('active', p.dataset.panel===view);
+  });
+}
+
+/* ===================== SIGNATURE ===================== */
+function fmtDate(v){
+  if(!v) return 'Date';
+  const d = new Date(v);
+  if(isNaN(d)) return v;
+  return d.toLocaleDateString('fr-FR', {day:'2-digit', month:'long', year:'numeric'});
+}
+function updateSig(){
+  const name  = document.getElementById('inName').value.trim();
+  const title = document.getElementById('inTitle').value.trim();
+  const date  = document.getElementById('inDate').value;
+  const nEl = document.getElementById('sigName');
+  nEl.textContent = name || 'Nom & Prénom';
+  nEl.classList.toggle('text-slate-400', !name);
+  document.getElementById('sigTitle').textContent = title || 'Fonction';
+  document.getElementById('sigDate').textContent  = fmtDate(date);
+}
+
+/* ===================== SCROLL: PROGRESS + REVEAL ===================== */
+(function(){
+  const bar = document.getElementById('progress');
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (h>0 ? (window.scrollY/h)*100 : 0) + '%';
+  };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+})();
+
+(function(){
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('in-view'); io.unobserve(en.target); } });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+})();
+
+/* ===================== INIT ===================== */
+renderFlow();
+renderModules(modulesData);
+updateSig();
+</script>
+</body>
+</html>
